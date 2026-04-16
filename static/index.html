@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnRL Learning Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #141414;
+            --bg-sidebar: #0f4a3e;
+            --bg-card: #28282b;
+            --bg-card-hover: #2f2f33;
+            --border-color: rgba(255, 255, 255, 0.05);
+
+            --text-main: #f5f5f5;
+            --text-muted: #9ca3af;
+            
+            --success-color: #10b981; /* green text */
+            --warning-color: #f59e0b; /* orange text */
+            --danger-color: #ef4444; /* red text */
+            
+            --pill-easy-bg: #e6f6f0;
+            --pill-easy-text: #059669;
+            --pill-medium-bg: #fef3c7;
+            --pill-medium-text: #b45309;
+            --pill-hard-bg: #fee2e2;
+            --pill-hard-text: #b91c1c;
+
+            --pill-transparent: rgba(255, 255, 255, 0.08);
+
+            --icon-bg: #10b981;
+            
+            --brand-green: #e1faeee8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--bg-sidebar) 0%, #0d3830 100%);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .sidebar-header {
+            padding: 24px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            background-color: var(--icon-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .sub-logo-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .nav-section {
+            padding: 16px 0;
+        }
+
+        .nav-title {
+            padding: 0 24px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-left: 3px solid var(--icon-bg);
+            padding-left: 21px;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Top Header */
+        .top-header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .user-dropdown {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Outfit';
+            font-weight: 500;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .tag-pill {
+            background-color: var(--pill-transparent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tag-pill.live-session {
+            background-color: #e6f6f0;
+            color: #059669;
+            font-weight: 600;
+            border: none;
+        }
+
+        .tag-pill.live-session::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #059669;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .dashboard-grid {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Top Row Stat Cards */
+        .stat-title {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .text-success { color: var(--success-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-danger { color: var(--danger-color); }
+
+        /* Left Column Content */
+        .left-col {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Right Column Content */
+        .right-col {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        /* Concept Mastery Bars */
+        .concept-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .concept-name {
+            width: 120px;
+            font-size: 15px;
+            color: #d1d5db;
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            height: 8px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 16px;
+            display: flex; /* For styling the bar segments if needed */
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .concept-score {
+            width: 40px;
+            text-align: right;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        
+        .down-arrow {
+            text-align: center;
+            margin-top: auto;
+            align-self: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .down-arrow:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* Heatmap */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .heatmap-day {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .heatmap-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .level-1 { background-color: #1a4d46; }
+        .level-2 { background-color: #24816e; }
+        .level-3 { background-color: #2eb496; }
+        .level-4 { background-color: #8bead2; }
+        .level-0 { background-color: #f7f2e8; } /* extremely low or empty but colored */
+
+        /* Recommendations OVERHAUL */
+        .rec-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .rec-card:hover {
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .rec-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .rec-card.dark {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        .rec-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .rec-subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .rec-card.dark .rec-subtitle {
+            color: var(--text-muted);
+            opacity: 1;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .rec-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        
+        .rec-score-bar-container {
+            flex-grow: 1;
+            height: 6px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .rec-card.dark .rec-score-bar-container { background-color: rgba(255,255,255,0.05); }
+        
+        .rec-score-bar {
+            height: 100%;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .rec-card.dark .rec-score-bar { background: var(--icon-bg); box-shadow: none; }
+
+        .pill-mastery {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .rec-card.dark .pill-mastery {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .mini-btn-learn, .mini-btn-test {
+            padding: 8px 16px !important;
+            border-radius: 10px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            transition: all 0.23s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .rec-card:not(.dark) .mini-btn-learn, .rec-card:not(.dark) .mini-btn-test {
+            background: white !important;
+            color: #059669 !important;
+            border: none !important;
+        }
+        
+        .rec-card.dark .mini-btn-learn {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+        .rec-card.dark .mini-btn-test {
+            background: var(--icon-bg) !important;
+            border: none !important;
+            color: white !important;
+        }
+
+        .mini-btn-learn:hover, .mini-btn-test:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Recent Sessions */
+        .session-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .session-item:last-child {
+            border-bottom: none;
+        }
+
+        .session-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+        
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .start-session-btn {
+            background-color: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .start-session-btn:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1c1c1e;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 90vh;
+        }
+
+        #lectureModal .modal-content {
+            max-width: 800px;
+        }
+
+        .lecture-markdown-body h1, .lecture-markdown-body h2, .lecture-markdown-body h3 {
+            color: var(--icon-bg);
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        .lecture-markdown-body p {
+            margin-bottom: 1em;
+            color: #d1d1d6;
+        }
+        .lecture-markdown-body ul {
+            padding-left: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-left-color: var(--icon-bg);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 16px; flex-shrink: 0; }
+        .modal-close { position: absolute; top: 16px; right: 16px; cursor: pointer; color: var(--text-muted); z-index: 10; }
+        #testContent, #lectureContent { overflow-y: auto; flex-grow: 1; padding-right: 8px; margin-bottom: 16px; min-height: 0; }
+        #testContent::-webkit-scrollbar, #lectureContent::-webkit-scrollbar { width: 6px; }
+        #testContent::-webkit-scrollbar-thumb, #lectureContent::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.2); border-radius: 4px; }
+        .test-question { margin-bottom: 24px; }
+        .test-question h4 { margin-bottom: 12px; font-weight: 500; font-size: 16px; }
+        .test-option {
+            display: block;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .test-option:hover { background: rgba(255,255,255,0.1); }
+        .test-option.selected { background: var(--icon-bg); border-color: var(--icon-bg); }
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="logo-box">∗</div>
+            </div>
+            <div class="logo-text">LearnRL</div>
+            <div class="sub-logo-text">Adaptive EdNet system</div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Overview</div>
+            <a href="#" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Learning Hub
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Mastery map
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"></path></svg>
+                Recommendations
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Models</div>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                Knowledge tracing
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                RL agent
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Collab filtering
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Settings</div>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                Configuration
+            </a>
+            <a href="#" class="nav-item" id="logoutBtn" style="color: #ef4444; margin-top: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-header">
+            <div class="tag-pill" id="user-streak" style="background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">🔥 0 Day Streak</div>
+            <select class="user-dropdown">
+                <option id="user-fullname">Aditya Kumar —</option>
+            </select>
+            <div class="tag-pill">Intermediate</div>
+            <div class="tag-pill">SAKT · DQN · ItemCF</div>
+            <div class="tag-pill live-session">Live session</div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Top Row Stats -->
+            <div class="card">
+                <div class="stat-title">Overall<br>mastery</div>
+                <div class="stat-value text-success" id="overall-mastery">72%</div>
+                <div class="stat-subtext text-success">Updated just now</div>
+            </div>
+            <div class="card">
+                <div class="stat-title">Sessions<br>completed</div>
+                <div class="stat-value text-warning" id="stat-sessions">47</div>
+                <div class="stat-subtext text-warning">Total historical sessions</div>
+            </div>
+            <div class="card">
+                <div class="stat-title">Answer<br>accuracy</div>
+                <div class="stat-value text-danger" id="stat-accuracy">73%</div>
+                <div class="stat-subtext text-danger">Overall correct answers</div>
+            </div>
+            <div class="card">
+                <div class="stat-title">RL<br>confidence</div>
+                <div class="stat-value text-success" id="stat-rl-conf">88%</div>
+                <div class="stat-subtext text-success">Recommendation score</div>
+            </div>
+
+            <!-- Left Col (Concept & Heatmap) -->
+            <div class="left-col">
+                <!-- Concept Mastery -->
+                <div class="card" style="flex-grow: 1;">
+                    <div class="card-header">Concept mastery —<br>knowledge tracing output</div>
+                    
+                    <div class="concept-row">
+                        <div class="concept-name">Algebra</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-algebra" style="width: 82%; background-color: var(--success-color);"></div>
+                        </div>
+                        <div class="concept-score text-success" id="score-algebra">82%</div>
+                    </div>
+                    
+                    <div class="concept-row">
+                        <div class="concept-name">Calculus</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-calculus" style="width: 61%; background-color: var(--danger-color);"></div>
+                        </div>
+                        <div class="concept-score text-danger" id="score-calculus">61%</div>
+                    </div>
+                    
+                    <div class="concept-row">
+                        <div class="concept-name">Statistics</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-statistics" style="width: 75%; background-color: var(--warning-color);"></div>
+                        </div>
+                        <div class="concept-score text-warning" id="score-statistics">75%</div>
+                    </div>
+                    
+                    <div class="concept-row">
+                        <div class="concept-name">Geometry</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-geometry" style="width: 90%; background-color: var(--success-color);"></div>
+                        </div>
+                        <div class="concept-score text-success" id="score-geometry">90%</div>
+                    </div>
+                    
+                    <div class="concept-row">
+                        <div class="concept-name">Trigonometry</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-trigonometry" style="width: 54%; background-color: var(--danger-color);"></div>
+                        </div>
+                        <div class="concept-score text-danger" id="score-trigonometry">54%</div>
+                    </div>
+
+                    <div class="concept-row">
+                        <div class="concept-name">Probability</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="bar-probability" style="width: 68%; background-color: var(--warning-color);"></div>
+                        </div>
+                        <div class="concept-score text-warning" id="score-probability">68%</div>
+                    </div>
+                    
+                    <div class="down-arrow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    </div>
+                </div>
+
+                <!-- Activity Heatmap -->
+                <div class="card">
+                    <div class="card-header" style="margin-bottom:12px;">Activity heatmap — last 7 weeks</div>
+                    <div class="heatmap-labels">
+                        <span>Mon</span><span>·</span><span>Tue</span><span>·</span><span>Wed</span><span>·</span><span>Thu</span><span>·</span><span>Fri</span><span>·</span><span>Sat</span><span>·</span><span>Sun</span>
+                    </div>
+                    <div class="heatmap-grid" id="heatmap-container">
+                        <!-- Heatmap generated via JS -->
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top: 12px; font-size:12px; color:var(--text-muted); align-items:center;">
+                        <span>Less <span class="heatmap-day level-0" style="display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-left:4px;"></span><span class="heatmap-day level-1" style="display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-left:2px;"></span><span class="heatmap-day level-3" style="display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-left:2px;"></span></span>
+                        <div class="down-arrow" style="width: 28px; height: 28px; margin: 0;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                        </div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Col (Recommendations & Sessions) -->
+            <div class="right-col">
+                <!-- RL Recommended -->
+                <div class="card">
+                    <div class="card-header">RL recommended next items</div>
+                    <div id="recommendations-container"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Your VTU courses</div>
+                    <div id="courses-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+
+                <!-- Recent Sessions -->
+                <div class="card">
+                    <div class="card-header" style="margin-bottom: 8px;">Recent learning sessions</div>
+                    
+                    <div class="session-item">
+                        <div class="session-title">
+                            <div class="dot" style="background-color: var(--success-color);"></div>
+                            Geometry — circles
+                        </div>
+                        <div class="text-success">+8%</div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-title">
+                            <div class="dot" style="background-color: var(--warning-color);"></div>
+                            Statistics — variance
+                        </div>
+                        <div class="text-warning">+5%</div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-title">
+                            <div class="dot" style="background-color: #ef4444;"></div>
+                            Calculus — derivatives
+                        </div>
+                        <div style="color: #ef4444;">+11%</div>
+                    </div>
+                    
+                    <div class="session-item">
+                        <div class="session-title">
+                            <div class="dot" style="background-color: var(--warning-color);"></div>
+                            Probability — sets
+                        </div>
+                        <div class="text-warning">+4%</div>
+                    </div>
+
+                    <button class="start-session-btn">
+                        Start next session 
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div class="modal-overlay" id="testModal">
+        <div class="modal-content">
+            <svg class="modal-close" id="closeModal" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <div class="modal-title" id="testTitle">Take Test</div>
+            <div id="testContent">Loading...</div>
+            <div style="display:flex; gap:12px; margin-top: auto; flex-shrink: 0;" id="testActions">
+                <button class="start-session-btn" id="closeTestBtn" style="background:transparent; border:1px solid rgba(255,255,255,0.2); flex:1; margin-top:0;">Exit Test</button>
+                <button class="start-session-btn" id="submitTest" style="display:none; flex:1; margin-top:0;">Submit Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture Modal -->
+    <div class="modal-overlay" id="lectureModal">
+        <div class="modal-content" style="max-width: 650px;">
+            <svg class="modal-close" id="closeLecture" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <div class="modal-title" id="lectureTitle">Concept Explanation</div>
+            <div id="lectureContent" style="overflow-y: auto; line-height: 1.6; color: var(--text-main); font-size: 15px;">
+                Loading lecture...
+            </div>
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
+                <button class="start-session-btn" id="lectureReadyBtn" style="width: auto; padding: 12px 24px; margin-top: 0;">I'm Ready to Practice</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check for Auth Token on load
+        const token = localStorage.getItem('learnrl_token');
+        if (!token) {
+            window.location.href = '/static/login.html';
+        }
+
+        // Fetch user data
+        function conceptLabelFromId(conceptId) {
+            const labels = ['Algebra', 'Calculus', 'Statistics', 'Geometry', 'Trigonometry', 'Probability', 'Concept 7', 'Concept 8', 'Concept 9', 'Concept 10'];
+            return labels[conceptId] || `Concept ${conceptId + 1}`;
+        }
+
+        async function ensureStudentAccess() {
+            const meResponse = await fetch('/api/me', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!meResponse.ok) {
+                localStorage.removeItem('learnrl_token');
+                window.location.href = '/static/login.html';
+                return false;
+            }
+            const meData = await meResponse.json();
+            if (meData.role === 'admin') {
+                window.location.href = '/static/admin.html';
+                return false;
+            }
+            return true;
+        }
+
+        let latestPredictionId = null;
+        let latestRecommendations = [];
+        async function renderCourses() {
+            const container = document.getElementById('courses-container');
+            container.innerHTML = '';
+            const response = await fetch('/api/courses', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!response.ok) {
+                container.innerHTML = '<div style="color: var(--text-muted);">Unable to load courses.</div>';
+                return;
+            }
+            const data = await response.json();
+            (data.courses || []).forEach((course) => {
+                const row = document.createElement('div');
+                const isRec = course.recommended;
+                row.style.cssText = `border:1px solid ${isRec ? 'rgba(16, 185, 129, 0.5)' : 'var(--border-color)'}; border-radius:12px; padding:16px; background:${isRec ? 'rgba(16, 185, 129, 0.05)' : '#202024'}; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden;`;
+                row.innerHTML = `
+                    ${isRec ? '<div style="position:absolute; top:0; right:0; background:var(--icon-bg); color:white; font-size:10px; font-weight:700; padding:4px 12px; text-transform:uppercase; border-bottom-left-radius:8px;">Recommended</div>' : ''}
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <div>
+                            <div style="font-size:12px; color:var(--icon-bg); font-weight:600; margin-bottom:4px;">${course.course_code}</div>
+                            <div style="font-weight:600; font-size:16px; line-height:1.3;">${course.title}</div>
+                            <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">${course.description || 'Comprehensive learning module.'}</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:var(--text-muted);">
+                            <span>Course Progress</span>
+                            <span style="color:white; font-weight:600;">${course.progress_pct}%</span>
+                        </div>
+                        <div style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                            <div style="width:${course.progress_pct}%; height:100%; background:var(--icon-bg); border-radius:3px;"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; margin-top:4px;">
+                        <button class="lecture-btn" data-course-id="${course.course_id}" style="flex:1; background:transparent; border:1px solid var(--text-muted); color:white; padding:10px; border-radius:8px; font-weight:600; cursor:pointer; transition:all 0.2s;">View Lecture</button>
+                        ${course.enrolled ? `<button class="test-btn" data-course-id="${course.course_id}" style="flex:1; background:transparent; border:1px solid var(--icon-bg); color:var(--icon-bg); padding:10px; border-radius:8px; font-weight:600; cursor:pointer; transition:all 0.2s;">Take Test</button>` : ''}
+                        <button class="enroll-btn" data-course-id="${course.course_id}" style="flex:1; background:${course.enrolled ? 'rgba(255,255,255,0.1)' : 'var(--icon-bg)'}; border:none; color:white; padding:10px; border-radius:8px; font-weight:600; cursor:pointer; transition:all 0.2s;">
+                            ${course.enrolled ? 'Enrolled' : 'Enroll Now'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            container.querySelectorAll('.enroll-btn').forEach((btn) => {
+                btn.addEventListener('click', async (e) => {
+                    const courseId = Number(e.target.getAttribute('data-course-id'));
+                    if (!courseId || e.target.innerText === 'Enrolled') return;
+                    await fetch('/api/courses/enroll', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ course_id: courseId })
+                    });
+                    await renderCourses();
+                });
+            });
+            container.querySelectorAll('.test-btn').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    const courseId = Number(e.target.getAttribute('data-course-id'));
+                    openTestModal(courseId);
+                });
+            });
+            container.querySelectorAll('.lecture-btn').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    const courseId = Number(e.target.getAttribute('data-course-id'));
+                    openLectureModal(courseId);
+                });
+            });
+        }
+
+        async function openLectureModal(courseId) {
+            document.getElementById('lectureModal').style.display = 'flex';
+            document.getElementById('lectureContent').innerHTML = '<div style="padding:40px; text-align:center; color:var(--text-muted);"><div class="spinner"></div><br>Preparing your video lecture...</div>';
+            
+            try {
+                const resp = await fetch(`/api/courses/${courseId}/lecture`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    document.getElementById('lectureTitle').innerText = data.title;
+                    
+                    let html = '';
+                    if (data.video_url) {
+                        html += `
+                            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000; margin-bottom:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                                <iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
+                                    src="${data.video_url}" 
+                                    title="YouTube video player" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                        `;
+                    }
+                    html += `<div class="lecture-markdown-body">${marked.parse(data.content)}</div>`;
+                    document.getElementById('lectureContent').innerHTML = html;
+                    
+                    document.getElementById('lectureReadyBtn').onclick = () => {
+                        document.getElementById('lectureModal').style.display = 'none';
+                    };
+                } else {
+                    document.getElementById('lectureContent').innerText = 'Failed to load lecture content.';
+                }
+            } catch (err) {
+                document.getElementById('lectureContent').innerText = 'Network error.';
+            }
+        }
+
+        async function openConceptLecture(conceptId) {
+            document.getElementById('lectureModal').style.display = 'flex';
+            document.getElementById('lectureContent').innerHTML = '<div style="padding:40px; text-align:center;">Loading...</div>';
+            const resp = await fetch(`/api/lectures/${conceptId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            if(resp.ok) {
+                const data = await resp.json();
+                document.getElementById('lectureTitle').innerText = `Concept: ${data.title}`;
+                let html = '';
+                if (data.video_url) {
+                    html += `<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000; margin-bottom:20px;">
+                        <iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" src="${data.video_url}" allowfullscreen></iframe>
+                    </div>`;
+                }
+                html += `<div class="lecture-markdown-body">${marked.parse(data.content)}</div>`;
+                document.getElementById('lectureContent').innerHTML = html;
+            }
+        }
+
+        document.getElementById('closeLecture').addEventListener('click', () => {
+            document.getElementById('lectureModal').style.display = 'none';
+        });
+
+        let currentTestQuestions = [];
+        let currentConceptId = 0;
+        let selectedAnswers = {};
+
+        async function openTestModal(courseId) {
+            currentConceptId = 0; // Will be set from API response
+            selectedAnswers = {};
+            document.getElementById('testModal').style.display = 'flex';
+            document.getElementById('testContent').innerHTML = 'Loading course-specific test...';
+            document.getElementById('submitTest').style.display = 'none';
+
+            const resp = await fetch(`/api/tests/${courseId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            if(resp.ok) {
+                const data = await resp.json();
+                document.getElementById('testTitle').innerText = `${data.course_code}: ${data.topic} Test`;
+                currentTestQuestions = data.questions;
+                currentConceptId = data.concept_id;
+                let html = '';
+                data.questions.forEach((q, i) => {
+                    html += `<div class="test-question">
+                        <h4>Q${i+1}: ${q.question}</h4>
+                        ${q.options.map((opt, oIdx) => `<div class="test-option" onclick="selectOption(${i}, ${oIdx}, this)">${opt}</div>`).join('')}
+                    </div>`;
+                });
+                document.getElementById('testContent').innerHTML = html;
+                document.getElementById('submitTest').style.display = 'block';
+            }
+        }
+
+        window.selectOption = function(qIdx, oIdx, el) {
+            selectedAnswers[qIdx] = oIdx;
+            const siblings = el.parentElement.querySelectorAll('.test-option');
+            siblings.forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('testModal').style.display = 'none';
+        });
+        document.getElementById('closeTestBtn').addEventListener('click', () => {
+            document.getElementById('testModal').style.display = 'none';
+        });
+
+        document.getElementById('submitTest').addEventListener('click', async () => {
+            let correctCount = 0;
+            const promises = currentTestQuestions.map(async (q, i) => {
+                const chosen = selectedAnswers[i] !== undefined ? selectedAnswers[i] : -1;
+                const isCorrect = chosen === q.answer_index;
+                if(isCorrect) correctCount++;
+                return fetch('/api/interactions', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        concept_id: currentConceptId,
+                        item_id: q.id,
+                        correctness: isCorrect,
+                        latency_ms: 5000
+                    })
+                });
+            });
+            await Promise.all(promises);
+            document.getElementById('testContent').innerHTML = `<div style="text-align:center; padding:20px;">
+                <h3>Test Completed!</h3>
+                <p>You got ${correctCount} out of ${currentTestQuestions.length} right.</p>
+            </div>`;
+            document.getElementById('submitTest').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('testModal').style.display = 'none';
+                initDashboard(); // refresh stats
+                loadActivityHeatmap();
+                renderCourses();
+            }, 2000);
+        });
+
+        function renderRecommendations(items) {
+            const container = document.getElementById('recommendations-container');
+            container.innerHTML = '';
+            latestRecommendations = items;
+            items.forEach((rec, idx) => {
+                const diffClass = `diff-${rec.difficulty || 'medium'}`;
+                const darkClass = idx === 0 ? '' : 'dark';
+                const rlPct = Math.max(0, Math.min(100, Math.round((rec.rl_score + 1) * 50)));
+                const gainPct = Math.max(0, Math.round((rec.expected_gain || 0) * 100));
+                const card = document.createElement('div');
+                card.className = `rec-card ${darkClass}`.trim();
+                
+                // Decide between "Learn" and "Test" based on mastery
+                const primaryAction = rec.current_mastery < 0.6 ? 'Learn' : 'Test';
+                
+                card.innerHTML = `
+                    <div class="difficulty-badge ${diffClass}">${(rec.difficulty || 'medium').toUpperCase()}</div>
+                    <div class="rec-title">${conceptLabelFromId(rec.concept_id)}</div>
+                    <div class="rec-subtitle">Concept ${rec.concept_id + 1} · Current mastery ${(rec.current_mastery * 100).toFixed(0)}%</div>
+                    <div class="rec-stats">
+                        <span style="color:${idx === 0 ? '#1a1a1a' : 'var(--text-muted)'};">RL score</span>
+                        <div class="rec-score-bar-container"><div class="rec-score-bar" style="width: ${rlPct}%;"></div></div>
+                        <span class="${idx === 0 ? '' : 'text-success'}" style="${idx === 0 ? 'color:#1a1a1a; font-weight:600;' : ''}">${rlPct}%</span>
+                    </div>
+                    <div style="margin-top: 12px; display:flex; justify-content:space-between; align-items:center;">
+                        <span class="pill-mastery" style="${idx === 0 ? '' : 'background:#e6f6f0; color:#059669;'}">+${gainPct}% growth</span>
+                        <div style="display:flex; gap:6px;">
+                            <button class="mini-btn-learn" data-concept="${rec.concept_id}" style="padding:4px 8px; border-radius:6px; border:1px solid rgba(0,0,0,0.2); background:transparent; font-size:11px; font-weight:700; cursor:pointer;">LEARN</button>
+                            <button class="mini-btn-test" data-concept="${rec.concept_id}" style="padding:4px 8px; border-radius:6px; border:1px solid rgba(0,0,0,0.2); background:transparent; font-size:11px; font-weight:700; cursor:pointer;">TEST</button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 12px; opacity: 0.85;">
+                        ${rec.explanation || ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            container.querySelectorAll('.mini-btn-learn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const cid = Number(e.target.getAttribute('data-concept'));
+                    // Find the best course for this concept
+                    const coursesResp = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+                    const coursesData = await coursesResp.json();
+                    const course = (coursesData.courses || []).find(c => c.concept_id === cid);
+                    if (course) openLectureModal(course.course_id);
+                    else openConceptLecture(cid);
+                });
+            });
+            container.querySelectorAll('.mini-btn-test').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const cid = Number(e.target.getAttribute('data-concept'));
+                    const coursesResp = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+                    const coursesData = await coursesResp.json();
+                    const course = (coursesData.courses || []).find(c => c.concept_id === cid);
+                    if (course) openTestModal(course.course_id);
+                });
+            });
+        }
+
+        async function initDashboard() {
+            try {
+                const response = await fetch('/api/init_state', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const stats = data.stats || {};
+                    
+                    document.getElementById('user-streak').innerText = `🔥 ${(stats.streak || 0)} Day Streak`;
+                    document.getElementById('user-fullname').innerText = data.full_name + ' —';
+                    
+                    document.getElementById('overall-mastery').innerText = (stats.overall || 0) + '%';
+                    document.getElementById('stat-sessions').innerText = (stats.sessions || 0);
+                    document.getElementById('stat-accuracy').innerText = (stats.accuracy || 0) + '%';
+                    document.getElementById('stat-rl-conf').innerText = (stats.rl_conf || 0) + '%';
+                    
+                    const setConcept = (id, score) => {
+                        const scoreEl = document.getElementById('score-' + id);
+                        const barEl = document.getElementById('bar-' + id);
+                        if (scoreEl && barEl) {
+                            scoreEl.innerText = score + '%';
+                            barEl.style.width = score + '%';
+                            
+                            let colorClass = 'var(--danger-color)';
+                            if (score >= 75) colorClass = 'var(--success-color)';
+                            else if (score >= 60) colorClass = 'var(--warning-color)';
+                            
+                            barEl.style.backgroundColor = colorClass;
+                            scoreEl.style.color = colorClass;
+                        }
+                    };
+                    
+                    if (stats.concepts) {
+                        setConcept('algebra', stats.concepts.algebra);
+                        setConcept('calculus', stats.concepts.calculus);
+                        setConcept('statistics', stats.concepts.statistics);
+                        setConcept('geometry', stats.concepts.geometry);
+                        setConcept('trigonometry', stats.concepts.trigonometry);
+                        setConcept('probability', stats.concepts.probability);
+                    }
+                    const recResponse = await fetch('/api/recommend', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ top_k: 3 })
+                    });
+                    if (recResponse.ok) {
+                        const recData = await recResponse.json();
+                        latestPredictionId = recData.prediction_id || null;
+                        renderRecommendations(recData.recommendations || []);
+                    }
+                } else if (response.status === 401) {
+                    localStorage.removeItem('learnrl_token');
+                    window.location.href = '/static/login.html';
+                }
+            } catch (err) {
+                console.error("Failed to fetch dashboard data:", err);
+            }
+        }
+        
+        (async () => {
+            const ok = await ensureStudentAccess();
+            if (!ok) return;
+            await initDashboard();
+            await loadActivityHeatmap();
+            await renderCourses();
+        })();
+
+        async function loadActivityHeatmap() {
+            const response = await fetch('/api/activity', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const heatmapContainer = document.getElementById('heatmap-container');
+            heatmapContainer.innerHTML = '';
+            const levels = ['level-0', 'level-1', 'level-2', 'level-3', 'level-4'];
+            if (!response.ok) return;
+            const data = await response.json();
+            (data.levels || []).forEach((level) => {
+                const div = document.createElement('div');
+                div.className = `heatmap-day ${levels[level] || 'level-0'}`;
+                heatmapContainer.appendChild(div);
+            });
+        }
+
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            fetch('/api/logout', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` }
+            }).finally(() => {
+                localStorage.removeItem('learnrl_token');
+                window.location.href = '/static/login.html';
+            });
+        });
+
+        document.querySelector('.start-session-btn').addEventListener('click', async () => {
+            if (!latestPredictionId || !latestRecommendations.length) return;
+            try {
+                const selected = latestRecommendations[0];
+                
+                // Find matching course for this concept to open its test
+                const coursesResp = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+                const coursesData = await coursesResp.json();
+                const course = (coursesData.courses || []).find(c => c.concept_id === selected.concept_id);
+                
+                if (course) {
+                    openTestModal(course.course_id);
+                } else {
+                    // Fallback to old mock behavior if no course found
+                    const correctness = Math.random() > 0.35;
+                    await fetch('/api/interactions', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            concept_id: selected.concept_id,
+                            item_id: Date.now(),
+                            correctness: correctness,
+                            latency_ms: 2000
+                        })
+                    });
+                }
+                
+                await fetch('/api/reward', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prediction_id: latestPredictionId,
+                        reward: 1.0,
+                        metadata: { source: 'frontend_start_session' }
+                    })
+                });
+                await initDashboard();
+            } catch (err) {
+                console.error('Failed to handle session start', err);
+            }
+        });
+    </script>
+</body>
+</html>

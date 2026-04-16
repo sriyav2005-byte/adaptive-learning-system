@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnRL - Login & Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --brand: #10b981;
+            --brand-glow: rgba(16, 185, 129, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dynamic Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: #047857;
+            top: -100px; left: -100px;
+        }
+        .orb-2 {
+            width: 500px; height: 500px;
+            background: #0284c7;
+            bottom: -200px; right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(50px) scale(1.1); }
+        }
+
+        .login-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            padding: 48px;
+            border-radius: 32px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-box {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 32px;
+            margin: 0 auto 24px;
+            box-shadow: 0 10px 20px var(--brand-glow);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--brand);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .error-msg, .success-msg {
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .error-msg { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .success-msg { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .toggle-link {
+            color: var(--brand);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .toggle-link:hover {
+            color: #34d399;
+            text-decoration: underline;
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="login-container">
+        <div class="logo-box">∗</div>
+        
+        <!-- LOGIN SECTION -->
+        <div id="loginSection" class="form-section active">
+            <h1 id="greetingText">Welcome Back</h1>
+            <p>Access your personalized student portal</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="student" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign In</button>
+                <div class="error-msg" id="loginError">Invalid username or password</div>
+                
+                <p style="margin-top: 28px; margin-bottom: 0;">New student here? <span class="toggle-link" onclick="toggleForms()">Create account</span></p>
+            </form>
+        </div>
+
+        <!-- SIGNUP SECTION -->
+        <div id="signupSection" class="form-section">
+            <h1>Create Account</h1>
+            <p>Join the LearnRL personalized learning platform</p>
+            
+            <form id="signupForm">
+                <div class="input-group">
+                    <label for="reg_username">Username</label>
+                    <input type="text" id="reg_username" placeholder="johndoe" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg_fullname">Full Name</label>
+                    <input type="text" id="reg_fullname" placeholder="John Doe" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reg_password">Password</label>
+                    <input type="password" id="reg_password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+                <div class="error-msg" id="signupError">Error registering user</div>
+                <div class="success-msg" id="signupSuccess">Registration successful! Please log in.</div>
+                
+                <p style="margin-top: 28px; margin-bottom: 0;">Already a student? <span class="toggle-link" onclick="toggleForms()">Sign in</span></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Set dynamic greeting based on time of day
+        function setGreeting() {
+            const hour = new Date().getHours();
+            let greeting = 'Welcome Back';
+            if (hour >= 5 && hour < 12) greeting = 'Good Morning';
+            else if (hour >= 12 && hour < 18) greeting = 'Good Afternoon';
+            else if (hour >= 18 && hour < 22) greeting = 'Good Evening';
+            else greeting = 'Burning the midnight oil?';
+            document.getElementById('greetingText').innerText = greeting;
+        }
+        setGreeting();
+
+        function toggleForms() {
+            const login = document.getElementById('loginSection');
+            const signup = document.getElementById('signupSection');
+            
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('signupError').style.display = 'none';
+            document.getElementById('signupSuccess').style.display = 'none';
+
+            if(login.classList.contains('active')) {
+                login.classList.remove('active');
+                signup.classList.add('active');
+            } else {
+                signup.classList.remove('active');
+                login.classList.add('active');
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const errorMsg = document.getElementById("loginError");
+
+            const formData = new URLSearchParams();
+            formData.append('username', username);
+            formData.append('password', password);
+
+            try {
+                // Animate button
+                const btn = e.target.querySelector('button');
+                const origText = btn.innerText;
+                btn.innerText = 'Authenticating...';
+                btn.style.opacity = '0.8';
+
+                const response = await fetch("/api/token", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString()
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem("learnrl_token", data.access_token);
+                    const meResp = await fetch("/api/me", {
+                        headers: { 'Authorization': `Bearer ${data.access_token}` }
+                    });
+                    if (!meResp.ok) {
+                        btn.innerText = origText;
+                        btn.style.opacity = '1';
+                        errorMsg.innerText = 'Session error. Please try again.';
+                        errorMsg.style.display = 'block';
+                        return;
+                    }
+                    const me = await meResp.json();
+                    if (me.role === 'admin') {
+                        window.location.href = "/static/admin.html";
+                    } else {
+                        window.location.href = "/static/index.html";
+                    }
+                } else {
+                    btn.innerText = origText;
+                    btn.style.opacity = '1';
+                    errorMsg.style.display = "block";
+                }
+            } catch (err) {
+                errorMsg.innerText = "Network error occurred";
+                errorMsg.style.display = "block";
+            }
+        });
+
+        document.getElementById("signupForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const username = document.getElementById("reg_username").value;
+            const fullname = document.getElementById("reg_fullname").value;
+            const password = document.getElementById("reg_password").value;
+            
+            const errorMsg = document.getElementById("signupError");
+            const successMsg = document.getElementById("signupSuccess");
+
+            errorMsg.style.display = "none";
+            successMsg.style.display = "none";
+
+            try {
+                const response = await fetch("/api/signup", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        full_name: fullname
+                    })
+                });
+
+                if (response.ok) {
+                    successMsg.style.display = "block";
+                    document.getElementById("signupForm").reset();
+                    setTimeout(() => toggleForms(), 1500);
+                } else {
+                    const errData = await response.json();
+                    errorMsg.innerText = errData.detail || "Registration failed";
+                    errorMsg.style.display = "block";
+                }
+            } catch (err) {
+                errorMsg.innerText = "Network error occurred";
+                errorMsg.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

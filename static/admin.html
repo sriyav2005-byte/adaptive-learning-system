@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnRL Admin Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6; /* Blue for admin */
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --success: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #111827 0%, var(--bg-main) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badge-admin {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-logout {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-logout:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0.8;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(0,0,0,0.2);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .role-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .role-student { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .role-admin { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">
+                <h1>LearnRL System Core</h1>
+                <div class="badge-admin">Admin Dashboard</div>
+            </div>
+            <button id="logoutBtn" class="btn-logout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Secure Logout
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Students</div>
+                <div class="stat-value" id="students">0</div>
+            </div>
+            <div class="stat-card" style="--accent: #8b5cf6;">
+                <div class="stat-label">Total Admins</div>
+                <div class="stat-value" id="admins">0</div>
+            </div>
+            <div class="stat-card" style="--accent: #10b981;">
+                <div class="stat-label">Active Courses</div>
+                <div class="stat-value" id="courses">0</div>
+            </div>
+            <div class="stat-card" style="--accent: #f59e0b;">
+                <div class="stat-label">Course Enrollments</div>
+                <div class="stat-value" id="enrollments">0</div>
+            </div>
+            <div class="stat-card" style="--accent: #ef4444;">
+                <div class="stat-label">Total Interactions</div>
+                <div class="stat-value" id="interactions">0</div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Recent System Users
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Assigned Role</th>
+                    </tr>
+                </thead>
+                <tbody id="userRows">
+                    <tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Loading registry data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('learnrl_token');
+        if (!token) window.location.href = '/static/login.html';
+
+        async function loadAdminData() {
+            try {
+                const meResp = await fetch('/api/me', { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!meResp.ok) {
+                    localStorage.removeItem('learnrl_token');
+                    window.location.href = '/static/login.html';
+                    return;
+                }
+                const me = await meResp.json();
+                if (me.role !== 'admin') {
+                    window.location.href = '/static/index.html'; // Only admin stays here
+                    return;
+                }
+                const resp = await fetch('/api/admin/dashboard', { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!resp.ok) return;
+                const data = await resp.json();
+                
+                document.getElementById('students').innerText = data.stats.students;
+                document.getElementById('admins').innerText = data.stats.admins;
+                document.getElementById('courses').innerText = data.stats.courses;
+                document.getElementById('enrollments').innerText = data.stats.enrollments;
+                document.getElementById('interactions').innerText = data.stats.interactions;
+
+                const tbody = document.getElementById('userRows');
+                tbody.innerHTML = '';
+                (data.recent_users || []).forEach((u) => {
+                    const roleClass = u.role === 'admin' ? 'role-admin' : 'role-student';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-weight:500;">${u.username}</td>
+                        <td style="color:var(--text-muted);">${u.full_name || 'N/A'}</td>
+                        <td><span class="role-pill ${roleClass}">${u.role}</span></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Failed to load admin data:", err);
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
+            localStorage.removeItem('learnrl_token');
+            window.location.href = '/static/login.html';
+        });
+        
+        loadAdminData();
+    </script>
+</body>
+</html>

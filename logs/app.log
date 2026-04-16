@@ -1,0 +1,115 @@
+{"ts": "2026-04-15T15:16:16.343526+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T15:16:16.344287+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T15:23:29.299301+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T15:23:29.299590+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T15:23:29.302154+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-15T15:23:29.302461+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T15:23:55.290300+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T15:23:55.291951+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T16:33:58.870778+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T16:33:58.871582+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T16:49:13.250123+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-15T16:49:13.250349+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T17:57:05.054245+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T17:57:05.054780+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T17:59:55.183563+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-15T17:59:55.183710+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T18:40:31.660302+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T18:40:31.660928+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T18:54:41.750115+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T18:54:41.750503+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T18:55:16.816888+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 1, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-15T19:02:00.668356+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T19:02:00.669156+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T19:02:04.794422+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-15T19:02:04.795125+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-15T19:04:01.858308+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-15T19:04:01.874986+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:37:46.233273+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:37:46.235545+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:37:51.988226+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 2, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:39:04.481362+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 3, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:41:18.614698+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:41:18.615036+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:41:25.253829+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:41:25.255723+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:41:25.370139+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:41:25.370874+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:41:33.015963+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:41:33.016717+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:41:33.127454+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:41:33.127966+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:41:40.175727+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:41:40.176339+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:42:11.201320+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:42:11.201731+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:44:48.319769+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:44:48.320832+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:44:55.227067+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 4, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:45:33.867754+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:45:33.868908+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:49:50.625402+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:49:50.626709+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:49:56.300749+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 5, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:18.583516+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 6, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:20.626204+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 7, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:21.049684+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 8, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:21.415542+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 9, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:21.770085+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 10, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:22.174636+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 11, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:22.402972+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 12, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:22.805373+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 13, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:23.184394+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 14, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:23.531297+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 15, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:23.771837+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 16, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:24.065221+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 17, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:50:24.365867+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 18, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:53:18.277234+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:53:18.277912+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:53:24.957636+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:53:24.959049+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:53:25.075074+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:53:25.075560+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:53:32.619995+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:53:32.620703+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:53:32.725443+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:53:32.726195+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:53:38.985341+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:53:38.985918+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:54:43.971072+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:54:43.971244+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:54:48.035702+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T02:54:48.037200+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T02:55:09.467005+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 19, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:09.662332+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 20, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:10.295494+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 21, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:11.368451+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 22, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:11.541767+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 23, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:11.781323+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 24, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:11.996333+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 25, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:12.294636+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 26, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:12.427511+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 27, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:12.641093+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 28, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:12.853405+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 29, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:13.138163+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 30, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:13.283362+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 31, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:13.512690+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 32, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:13.708209+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 33, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:13.895466+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 34, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:14.088761+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 35, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:14.285126+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 36, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:14.467948+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 37, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:14.634771+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 38, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:55:14.801252+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 39, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T02:56:38.997612+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T02:56:38.998451+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T03:01:33.951155+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T03:01:33.951860+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T03:01:39.173057+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 40, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T03:02:10.872236+00:00", "event_type": "reward_logged", "user_id": 3, "prediction_id": 40, "reward": 1.0}
+{"ts": "2026-04-16T03:02:10.915697+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 41, "variant": "A", "policy": "rl"}
+{"ts": "2026-04-16T03:03:37.628727+00:00", "event_type": "retrain_worker_stopped"}
+{"ts": "2026-04-16T03:03:37.629516+00:00", "event_type": "app_stopped", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T06:29:28.923340+00:00", "event_type": "retrain_worker_started", "interval_seconds": 45}
+{"ts": "2026-04-16T06:29:28.925856+00:00", "event_type": "app_started", "app_name": "EdNet Adaptive Learning API"}
+{"ts": "2026-04-16T06:30:03.015180+00:00", "event_type": "prediction_served", "user_id": 3, "prediction_id": 42, "variant": "A", "policy": "rl"}
